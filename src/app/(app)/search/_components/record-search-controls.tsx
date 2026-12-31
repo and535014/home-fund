@@ -1,8 +1,9 @@
 "use client";
 
 import { CheckSquare, Search, SlidersHorizontal, X } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
+import { getMobileSearchReturnHref } from "@/app/mobile-search-return";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -56,6 +57,7 @@ export function RecordSearchControls({
   query: RecordQueryState;
 }) {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [isFilterDialogOpen, setIsFilterDialogOpen] = useState(false);
   const [draftQuery, setDraftQuery] = useState(query);
   const [draftPaymentQuery, setDraftPaymentQuery] = useState(paymentQuery);
@@ -99,13 +101,9 @@ export function RecordSearchControls({
     setIsFilterDialogOpen(false);
   }
 
-  function navigateBack() {
-    if (window.history.length > 1) {
-      router.back();
-      return;
-    }
-
-    router.push("/");
+  function closeSearch() {
+    const returnTo = searchParams?.get("returnTo") ?? null;
+    router.replace(getMobileSearchReturnHref(returnTo));
   }
 
   return (
@@ -124,7 +122,7 @@ export function RecordSearchControls({
         <Button
           aria-label="關閉搜尋頁"
           className="md:hidden"
-          onClick={navigateBack}
+          onClick={closeSearch}
           size="icon"
           type="button"
           variant="ghost"

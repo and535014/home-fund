@@ -9,7 +9,7 @@ export function readMonthParam(
   return isMonth(month) ? month : getCurrentMonth(now);
 }
 
-function isMonth(value: string | undefined): value is string {
+export function isMonth(value: string | undefined): value is string {
   if (!value) {
     return false;
   }
