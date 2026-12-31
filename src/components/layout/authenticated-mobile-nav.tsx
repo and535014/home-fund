@@ -3,6 +3,7 @@
 import { Plus } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
+import { getMobileSearchReturnHref } from "@/app/mobile-search-return";
 import { useRecordCreate } from "@/app/record-create-context";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -61,6 +62,13 @@ function AuthenticatedMobileNavItem({ item }: { item: AppNavigationItem }) {
   const active = isActiveNavigationItem(item.href, pathname, currentHref);
   const Icon = navigationIcons[item.icon];
   const label = mobileNavigationLabel(item);
+  const href =
+    item.href === "/search"
+      ? {
+          pathname: item.href,
+          query: { returnTo: getMobileSearchReturnHref(currentHref) },
+        }
+      : item.href;
 
   return (
     <Link
@@ -70,7 +78,7 @@ function AuthenticatedMobileNavItem({ item }: { item: AppNavigationItem }) {
         "grid min-h-14 flex-1 place-items-center rounded-button px-1 py-1.5 text-center text-[0.75rem] leading-none text-muted-foreground transition focus-visible:border-ring focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
         active && "bg-secondary text-foreground",
       )}
-      href={item.href}
+      href={href}
     >
       <Icon
         aria-hidden="true"
